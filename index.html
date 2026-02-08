@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+    }
+
+    /* Floating hearts animation */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4b5c;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4b5c;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+      to { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 520px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.8s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      background: #ff4b5c;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      background: #ff1f3d;
+      transform: scale(1.08);
+    }
+
+    p {
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hearts -->
+  <script>
+    for(let i=0;i<20;i++){
+      let h=document.createElement('div');
+      h.className='heart';
+      h.style.left=Math.random()*100+'vw';
+      h.style.animationDuration=(4+Math.random()*4)+'s';
+      document.body.appendChild(h);
+    }
+  </script>
+
+  <div id="start">
+    <button onclick="showCard()">Click Me ❤️</button>
+  </div>
+
+  <div class="card" id="card">
+    <h2>Hey ❤️</h2>
+    <p>
+      Suno na ❤️<br><br>
+      Aaj Propose Day hai… aur main filmy dialogue nahi bolunga — bas dil ki baat bolunga.<br><br>
+      Jab se tum meri life mein aayi ho, sab kuch thoda zyada special ho gaya hai —
+      random baatein, choti hasi, aur future ke sapne bhi.<br>
+      Tum sirf meri partner nahi ho… tum meri peace ho, meri smile ho, mera favourite person ho.<br><br>
+      Toh aaj firse pooch raha hoon —<br>
+      Kya tum hamesha mere saath rahogi?<br>
+      Meri har khushi, har struggle, har memory ka part banogi? ❤️<br><br>
+      I love you PERI PERI 💫
+    </p>
+  </div>
+
+  <script>
+    function showCard(){
+      document.getElementById('start').style.display='none';
+      document.getElementById('card').classList.add('show');
+    }
+  </script>
+
+</body>
+</html>
